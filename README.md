@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://typecast.afshin.dev"><strong>typecast.afshin.dev</strong></a>
+</p>
+
+<p align="center">
   <img src="public/og.png" alt="Typecast typing test with a lime-accented mechanical keyboard on screen" width="900" />
 </p>
 
