@@ -85,16 +85,26 @@ export function lessonText(lesson: Lesson, length = 28): string {
   const letters = [...LETTERS_SO_FAR(index)];
 
   if (lesson.kind === "keys") {
+    const isLetter = (c: string) => /[a-z]/.test(c);
     const focus = [...lesson.keys];
-    const known = new Set(letters);
-    const words = wordsFrom(known);
-    const withFocus = words.filter((w) => focus.some((f) => w.includes(f)));
+    const focusLetters = focus.filter(isLetter);
+    const focusMarks = focus.filter((c) => !isLetter(c));
+    const pool = letters.filter(isLetter);
+    const marks = letters.filter((c) => !isLetter(c));
+    const words = wordsFrom(new Set(pool));
+    const withFocus = words.filter((w) => focusLetters.some((f) => w.includes(f)));
+    const anyWord = () => (words.length >= 3 ? pick(words) : pseudoWord(pool, focusLetters.length ? focusLetters : pool));
     const tokens = warmup(focus);
     while (tokens.length < length) {
       const roll = Math.random();
-      if (withFocus.length >= 3 && roll < 0.55) tokens.push(pick(withFocus));
-      else if (words.length >= 3 && roll < 0.75) tokens.push(pick(words));
-      else tokens.push(pseudoWord(letters, focus));
+      let token: string;
+      if (focusLetters.length && withFocus.length >= 3 && roll < 0.55) token = pick(withFocus);
+      else if (roll < 0.75) token = anyWord();
+      else token = pseudoWord(pool, focusLetters.length ? focusLetters : pool);
+      // Punctuation keys go where they belong: at the end of a word.
+      if (focusMarks.length && Math.random() < 0.45) token += pick(focusMarks);
+      else if (marks.length && Math.random() < 0.12) token += pick(marks);
+      tokens.push(token);
     }
     return tokens.join(" ");
   }
