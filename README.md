@@ -34,7 +34,8 @@ Flip the **Learn touch typing** switch in the header to open a 22-lesson course:
 - Tracks your weakest keys and builds practice drills around them
 
 ### Everything else
-- Key sounds synthesized in the browser with the Web Audio API ("thock" or "click"), no audio files
+- Real per-key keyboard recordings: thock (Topre), linear (Cherry MX Black), click (Cherry MX Blue) and soft (low-profile), with a one-click mute
+- Mechanical 75% board or Mac-style keyboard on screen, in six colorways (Studio, Retro, Sakura, Matcha, Ocean, Carbon)
 - Light, dark and system themes
 - Fully static, no account, no tracking; progress lives in `localStorage`
 
@@ -51,6 +52,17 @@ bun run build    # static site in dist/
 bun run lint
 ```
 
+## Credits
+
+- Keyboard sounds from Mechvibes (https://mechvibes.com), recorded by Hai Nguyen and licensed under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the thock, linear and click profiles.
+- "Keyboard Soundpack #1" by unicaegames ([CC0](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes)):
+  the soft profile.
+
+Details in [public/sounds/CREDITS.md](public/sounds/CREDITS.md).
+
 ## License
 
 [MIT](LICENSE) © Afshin Haghighatnia, [afshin.dev](https://afshin.dev)
+
+The recordings in `public/sounds/` keep their own licenses; see Credits.
