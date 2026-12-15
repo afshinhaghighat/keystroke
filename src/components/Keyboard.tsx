@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { useSettings } from "../hooks/useSettings";
+import { themeVars } from "../lib/keyboard-themes";
 import { FINGER_VAR, type KeyboardStyle, type KeyDef, rowsFor, strokeFor } from "../lib/layout";
 
 interface KeyboardProps {
@@ -36,7 +37,8 @@ interface CapProps {
 
 /** The on-screen keyboard, as a 75% mechanical board or a flat Mac-style slab. */
 export function Keyboard({ nextChar, fingerColors, focusChars, className = "" }: KeyboardProps) {
-  const { keyboardStyle: style } = useSettings();
+  const { keyboardStyle: style, keyboardTheme } = useSettings();
+  const vars = themeVars(keyboardTheme) as React.CSSProperties | undefined;
   const skin = SKINS[style];
   const pressed = usePressedKeys();
   const stroke = nextChar ? strokeFor(nextChar) : null;
@@ -94,6 +96,7 @@ export function Keyboard({ nextChar, fingerColors, focusChars, className = "" }:
         aria-hidden
         className={`inline-flex select-none flex-col rounded-[16px] p-[10px] ${className}`}
         style={{
+          ...vars,
           gap: skin.gap,
           background: "linear-gradient(180deg, var(--slab-top), var(--slab-bottom))",
           boxShadow:
@@ -110,6 +113,7 @@ export function Keyboard({ nextChar, fingerColors, focusChars, className = "" }:
       aria-hidden
       className={`inline-block select-none rounded-[20px] p-[14px] ${className}`}
       style={{
+        ...vars,
         background: "linear-gradient(180deg, var(--case-top), var(--case-bottom))",
         boxShadow:
           "inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -2px 0 rgb(0 0 0 / 0.25), 0 30px 60px -28px rgb(10 14 30 / 0.55), 0 2px 4px rgb(10 14 30 / 0.12)",
