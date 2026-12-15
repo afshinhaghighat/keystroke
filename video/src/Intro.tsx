@@ -19,6 +19,7 @@ import {
 import { KEYBOARD_THEMES } from "../../src/lib/keyboard-themes";
 import { Keyboard, paletteFor } from "./Keyboard";
 import {
+  CAPTIONS,
   type KeyEvent,
   LEARN_EVENTS,
   OPEN_EVENTS,
@@ -148,7 +149,7 @@ function Pill({ children, dark, style }: { children: ReactNode; dark?: boolean; 
       style={{
         fontFamily: MONO,
         fontSize: 24,
-        padding: "12px 26px",
+        padding: "8px 22px",
         borderRadius: 999,
         color: dark ? "#c9cdd8" : "#4b5162",
         background: dark ? "rgb(255 255 255 / 0.06)" : "rgb(255 255 255 / 0.75)",
@@ -445,6 +446,33 @@ function Outro() {
   );
 }
 
+/** Subtitles for narration lines that are not already written on screen, so the video works muted. */
+function Captions() {
+  const frame = useCurrentFrame();
+  const line = CAPTIONS.find((c) => frame >= c.from - 4 && frame < c.to + 10);
+  if (!line) return null;
+  const fade = Math.min(interpolate(frame, [line.from - 4, line.from + 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), interpolate(frame, [line.to + 2, line.to + 10], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 14, pointerEvents: "none" }}>
+      <div
+        style={{
+          fontFamily: SANS,
+          fontWeight: 600,
+          fontSize: 29,
+          color: "#ffffff",
+          background: "rgb(22 25 31 / 0.82)",
+          borderRadius: 14,
+          padding: "8px 22px",
+          opacity: fade,
+          transform: `translateY(${(1 - fade) * 10}px)`,
+        }}
+      >
+        {line.text}
+      </div>
+    </AbsoluteFill>
+  );
+}
+
 export function Intro() {
   useFonts();
   return (
@@ -459,6 +487,7 @@ export function Intro() {
       <Learn />
       <Results />
       <Outro />
+      <Captions />
       <Audio src={staticFile("soundtrack.wav")} />
     </AbsoluteFill>
   );

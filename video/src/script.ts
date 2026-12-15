@@ -5,6 +5,7 @@
  */
 import { random } from "remotion";
 import { strokeFor } from "../../src/lib/layout";
+import voiceover from "./voiceover.json";
 
 export const FPS = 30;
 export const DURATION = 1080; // 36 s
@@ -103,6 +104,11 @@ export const ALL_EVENTS: KeyEvent[] = [
 ].sort((a, b) => a.frame - b.frame);
 
 /** Codes held down at a frame, from a list of events. */
+/** Narration lines (written by scripts/cut_voiceover.py), as frame ranges for the captions. */
+export const CAPTIONS = voiceover
+  .filter((v) => v.caption)
+  .map((v) => ({ text: v.text, from: Math.round(v.start * FPS), to: Math.round((v.start + v.duration) * FPS) }));
+
 export function pressedAt(events: KeyEvent[], frame: number) {
   const set = new Set<string>();
   for (const e of events) if (frame >= e.frame && frame < e.up) set.add(e.code);
