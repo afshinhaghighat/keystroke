@@ -12,6 +12,10 @@
   <img src="public/og.png" alt="Keystroke typing test with a finger-colored on-screen keyboard" width="900" />
 </p>
 
+[![Watch the Keystroke intro](media/keystroke-intro-poster.jpg)](media/keystroke-intro.mp4)
+
+▶ [Watch the 36-second intro](media/keystroke-intro.mp4) (made with Remotion, source in [`video/`](video/)).
+
 ## Features
 
 ### Speed test
