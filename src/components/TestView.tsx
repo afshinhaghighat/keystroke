@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSettings } from "../hooks/settings";
+import { useSettings } from "../hooks/useSettings";
 import { usePersistent } from "../hooks/usePersistent";
 import { type StrokeInfo, useTyping } from "../hooks/useTyping";
 import { QUOTES } from "../lib/quotes";
@@ -7,7 +7,8 @@ import { playStroke } from "../lib/sound";
 import type { RunResult } from "../lib/stats";
 import { pick, randomWords } from "../lib/words";
 import { Keyboard } from "./Keyboard";
-import { DEFAULT_CONFIG, ModeBar, type TestConfig } from "./ModeBar";
+import { DEFAULT_CONFIG, type TestConfig } from "../lib/test-config";
+import { ModeBar } from "./ModeBar";
 import { Results } from "./Results";
 import { TextDisplay } from "./TextDisplay";
 
@@ -67,17 +68,20 @@ export function TestView({ paused }: { paused: boolean }) {
     setRound(makeText(config));
   }, [config]);
 
+  const changeConfig = useCallback(
+    (c: TestConfig) => {
+      setConfig(c);
+      setLastResult(null);
+      setRound(makeText(c));
+    },
+    [setConfig]
+  );
+
+  const { reset } = t;
   const retry = useCallback(() => {
     setLastResult(null);
-    setRound((r) => ({ ...r }));
-    t.reset(round.text);
-  }, [round.text, t]);
-
-  // New text whenever the test settings change.
-  useEffect(() => {
-    setLastResult(null);
-    setRound(makeText(config));
-  }, [config]);
+    reset(round.text);
+  }, [round.text, reset]);
 
   // Tab = new test, Escape = restart the same text.
   useEffect(() => {
@@ -114,7 +118,7 @@ export function TestView({ paused }: { paused: boolean }) {
   return (
     <div className="flex w-full flex-col items-center gap-10">
       <div className={`transition-opacity duration-300 ${t.started ? "pointer-events-none opacity-0" : ""}`}>
-        <ModeBar config={config} onChange={setConfig} />
+        <ModeBar config={config} onChange={changeConfig} />
       </div>
 
       <div className="w-full max-w-4xl">
