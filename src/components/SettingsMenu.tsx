@@ -1,8 +1,16 @@
 import { useEffect, useRef } from "react";
 import { type ThemeChoice, useSettings } from "../hooks/useSettings";
-import type { SoundProfile } from "../lib/sound";
-import { playStroke } from "../lib/sound";
+import type { KeyboardStyle } from "../lib/layout";
+import { playKey, preloadSounds, type SoundProfile } from "../lib/sound";
 import { Switch } from "./Switch";
+
+/** Type a short burst so the user hears the profile. */
+function preview(sound: SoundProfile, volume: number) {
+  ["KeyJ", "KeyK", "Space", "KeyL"].forEach((code, i) => {
+    setTimeout(() => playKey(sound, volume, code, "down"), i * 110 + 20);
+    setTimeout(() => playKey(sound, volume, code, "up"), i * 110 + 85);
+  });
+}
 
 function Segmented<T extends string>({ value, options, onChange }: { value: T; options: T[]; onChange: (v: T) => void }) {
   return (
@@ -53,13 +61,26 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
       <Field label="Theme">
         <Segmented<ThemeChoice> onChange={(theme) => s.update({ theme })} options={["system", "light", "dark"]} value={s.theme} />
       </Field>
+      <Field label="Keyboard">
+        <Segmented<KeyboardStyle>
+          onChange={(keyboardStyle) => {
+            const sound: SoundProfile = s.sound === "off" ? "off" : keyboardStyle === "mac" ? "soft" : "thock";
+            s.update({ keyboardStyle, sound });
+            preloadSounds(sound);
+            preview(sound, s.volume);
+          }}
+          options={["mechanical", "mac"]}
+          value={s.keyboardStyle}
+        />
+      </Field>
       <Field label="Key sound">
         <Segmented<SoundProfile>
           onChange={(sound) => {
             s.update({ sound });
-            playStroke(sound, s.volume);
+            preloadSounds(sound);
+            preview(sound, s.volume);
           }}
-          options={["thock", "click", "off"]}
+          options={["thock", "click", "soft", "off"]}
           value={s.sound}
         />
       </Field>
@@ -69,7 +90,7 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
           max={1}
           min={0}
           onChange={(e) => s.update({ volume: Number(e.target.value) })}
-          onMouseUp={() => playStroke(s.sound, s.volume)}
+          onMouseUp={() => preview(s.sound, s.volume)}
           step={0.05}
           type="range"
           value={s.volume}
