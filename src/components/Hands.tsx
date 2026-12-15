@@ -25,19 +25,31 @@ function Hand({ side, active, shiftFinger }: { side: "L" | "R"; active?: Finger 
     <svg
       aria-hidden
       className={side === "R" ? "-scale-x-100" : ""}
-      height="150"
-      viewBox="0 0 150 150"
+      height="146"
+      viewBox="0 0 150 146"
       width="150"
     >
+      {/* thumb, tucked under the palm's inner edge */}
+      <rect
+        fill={thumbActive ? FINGER_VAR.thumb : "var(--surface)"}
+        height="24"
+        rx="12"
+        stroke={thumbActive ? "var(--accent)" : "var(--line)"}
+        strokeWidth={thumbActive ? 3 : 2}
+        transform="rotate(-32 92 118)"
+        width="56"
+        x="84"
+        y="106"
+      />
       {/* palm */}
-      <rect fill="var(--sunken)" height="58" rx="22" stroke="var(--line)" strokeWidth="2" width="110" x="6" y="84" />
+      <rect fill="var(--surface)" height="58" rx="24" stroke="var(--line)" strokeWidth="2" width="104" x="6" y="84" />
       {FINGERS.map((f) => {
         const id = fingerId(side, f.finger);
         const on = id === active || id === shiftFinger;
         return (
           <rect
             fill={on ? FINGER_VAR[id] : "var(--surface)"}
-            height={f.h}
+            height={f.h + 14}
             key={f.finger}
             rx="12"
             stroke={on ? "var(--accent)" : "var(--line)"}
@@ -48,18 +60,8 @@ function Hand({ side, active, shiftFinger }: { side: "L" | "R"; active?: Finger 
           />
         );
       })}
-      {/* thumb */}
-      <rect
-        fill={thumbActive ? FINGER_VAR.thumb : "var(--surface)"}
-        height="24"
-        rx="12"
-        stroke={thumbActive ? "var(--accent)" : "var(--line)"}
-        strokeWidth={thumbActive ? 3 : 2}
-        transform="rotate(-28 128 104)"
-        width="54"
-        x="100"
-        y="98"
-      />
+      {/* cover the finger bases so fingers read as part of the palm */}
+      <rect fill="var(--surface)" height="40" rx="18" width="100" x="8" y="100" />
     </svg>
   );
 }
