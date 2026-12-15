@@ -125,7 +125,10 @@ export function LessonRunner({ drill, hasNext, paused, onStroke, onComplete, onN
               <span>Esc to leave</span>
             </div>
           </div>
-          <div className="flex flex-col items-center gap-6">
+          <p className="rounded-2xl bg-surface p-4 text-center text-muted text-sm ring-1 ring-line md:hidden">
+            Touch typing lessons work best with a physical keyboard on a larger screen.
+          </p>
+          <div className="hidden flex-col items-center gap-6 md:flex">
             <Keyboard fingerColors focusChars={focus} nextChar={next} />
             <Hands active={stroke?.key.finger ?? null} shiftFinger={stroke?.shiftKey?.finger ?? null} />
           </div>
