@@ -32,6 +32,8 @@ export interface KeyDef {
   home?: boolean;
   /** Tactile bump (F and J). */
   bump?: boolean;
+  /** Half-height key (Mac function row, up/down arrows). */
+  half?: boolean;
 }
 
 const k = (
@@ -52,6 +54,24 @@ const k = (
 
 export const ROWS: KeyDef[][] = [
   [
+    k("Escape", "", "", "L-pinky", { label: "esc" }),
+    k("F1", "", "", "L-ring", { label: "F1" }),
+    k("F2", "", "", "L-middle", { label: "F2" }),
+    k("F3", "", "", "L-index", { label: "F3" }),
+    k("F4", "", "", "L-index", { label: "F4" }),
+    k("F5", "", "", "R-index", { label: "F5" }),
+    k("F6", "", "", "R-index", { label: "F6" }),
+    k("F7", "", "", "R-middle", { label: "F7" }),
+    k("F8", "", "", "R-ring", { label: "F8" }),
+    k("F9", "", "", "R-pinky", { label: "F9" }),
+    k("F10", "", "", "R-pinky", { label: "F10" }),
+    k("F11", "", "", "R-pinky", { label: "F11" }),
+    k("F12", "", "", "R-pinky", { label: "F12" }),
+    k("PrintScreen", "", "", "R-pinky", { label: "prt" }),
+    k("Delete", "", "", "R-pinky", { label: "del" }),
+    k("Insert", "", "", "R-pinky", { label: "ins" }),
+  ],
+  [
     k("Backquote", "`", "~", "L-pinky", { label: "`" }),
     k("Digit1", "1", "!", "L-pinky"),
     k("Digit2", "2", "@", "L-ring"),
@@ -65,7 +85,8 @@ export const ROWS: KeyDef[][] = [
     k("Digit0", "0", ")", "R-pinky"),
     k("Minus", "-", "_", "R-pinky"),
     k("Equal", "=", "+", "R-pinky"),
-    k("Backspace", "", "", "R-pinky", { label: "delete", width: 2 }),
+    k("Backspace", "", "", "R-pinky", { label: "backspace", width: 2 }),
+    k("PageUp", "", "", "R-pinky", { label: "pgup" }),
   ],
   [
     k("Tab", "", "", "L-pinky", { label: "tab", width: 1.5 }),
@@ -82,9 +103,10 @@ export const ROWS: KeyDef[][] = [
     k("BracketLeft", "[", "{", "R-pinky", { label: "[" }),
     k("BracketRight", "]", "}", "R-pinky", { label: "]" }),
     k("Backslash", "\\", "|", "R-pinky", { label: "\\", width: 1.5 }),
+    k("PageDown", "", "", "R-pinky", { label: "pgdn" }),
   ],
   [
-    k("CapsLock", "", "", "L-pinky", { label: "caps", width: 1.75 }),
+    k("CapsLock", "", "", "L-pinky", { label: "caps lock", width: 1.75 }),
     k("KeyA", "a", "A", "L-pinky", { home: true }),
     k("KeyS", "s", "S", "L-ring", { home: true }),
     k("KeyD", "d", "D", "L-middle", { home: true }),
@@ -97,6 +119,7 @@ export const ROWS: KeyDef[][] = [
     k("Semicolon", ";", ":", "R-pinky", { home: true, label: ";" }),
     k("Quote", "'", '"', "R-pinky", { label: "'" }),
     k("Enter", "", "", "R-pinky", { label: "return", width: 2.25 }),
+    k("Home", "", "", "R-pinky", { label: "home" }),
   ],
   [
     k("ShiftLeft", "", "", "L-pinky", { label: "shift", width: 2.25 }),
@@ -110,19 +133,65 @@ export const ROWS: KeyDef[][] = [
     k("Comma", ",", "<", "R-middle", { label: "," }),
     k("Period", ".", ">", "R-ring", { label: "." }),
     k("Slash", "/", "?", "R-pinky", { label: "/" }),
-    k("ShiftRight", "", "", "R-pinky", { label: "shift", width: 2.75 }),
+    k("ShiftRight", "", "", "R-pinky", { label: "shift", width: 1.75 }),
+    k("ArrowUp", "", "", "R-middle", { label: "↑" }),
+    k("End", "", "", "R-pinky", { label: "end" }),
   ],
   [
-    k("Fn", "", "", "L-pinky", { label: "fn" }),
     k("ControlLeft", "", "", "L-pinky", { label: "ctrl", width: 1.25 }),
     k("AltLeft", "", "", "L-pinky", { label: "opt", width: 1.25 }),
-    k("MetaLeft", "", "", "thumb", { label: "cmd", width: 1.5 }),
-    k("Space", " ", " ", "thumb", { label: "", width: 6 }),
-    k("MetaRight", "", "", "thumb", { label: "cmd", width: 1.5 }),
-    k("AltRight", "", "", "R-pinky", { label: "opt", width: 1.25 }),
-    k("ControlRight", "", "", "R-pinky", { label: "ctrl", width: 1.25 }),
+    k("MetaLeft", "", "", "thumb", { label: "⌘", width: 1.25 }),
+    k("Space", " ", " ", "thumb", { label: "", width: 6.25 }),
+    k("MetaRight", "", "", "thumb", { label: "⌘" }),
+    k("Fn", "", "", "R-pinky", { label: "fn" }),
+    k("ControlRight", "", "", "R-pinky", { label: "ctrl" }),
+    k("ArrowLeft", "", "", "R-index", { label: "←" }),
+    k("ArrowDown", "", "", "R-middle", { label: "↓" }),
+    k("ArrowRight", "", "", "R-ring", { label: "→" }),
   ],
 ];
+
+export type KeyboardStyle = "mechanical" | "mac";
+
+const half = (key: KeyDef): KeyDef => ({ ...key, half: true });
+const find = (code: string) => {
+  const key = ROWS.flat().find((k) => k.code === code);
+  if (!key) throw new Error(`Unknown key ${code}`);
+  return key;
+};
+const resize = (code: string, width: number, label?: string): KeyDef => ({
+  ...find(code),
+  width,
+  ...(label ? { label } : {}),
+});
+
+/** Compact Mac layout: half-height function row, flat keys, inverted-T arrows with half-height up/down. */
+export const MAC_ROWS: KeyDef[][] = [
+  [
+    half(resize("Escape", 1.5)),
+    ...["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12"].map((c) => half(find(c))),
+    half(k("Lock", "", "", "R-pinky", { label: "" })),
+  ],
+  [...ROWS[1].slice(0, 13), resize("Backspace", 1.5, "delete")],
+  [...ROWS[2].slice(0, 13), resize("Backslash", 1)],
+  [resize("CapsLock", 1.75, "caps lock"), ...ROWS[3].slice(1, 12), resize("Enter", 1.75)],
+  [resize("ShiftLeft", 2.25), ...ROWS[4].slice(1, 11), resize("ShiftRight", 2.25)],
+  [
+    k("Fn", "", "", "L-pinky", { label: "fn" }),
+    resize("ControlLeft", 1, "control"),
+    resize("AltLeft", 1, "option"),
+    resize("MetaLeft", 1.25, "command"),
+    resize("Space", 5),
+    resize("MetaRight", 1.25, "command"),
+    k("AltRight", "", "", "R-pinky", { label: "option" }),
+    find("ArrowLeft"),
+    half(find("ArrowUp")),
+    half(find("ArrowDown")),
+    find("ArrowRight"),
+  ],
+];
+
+export const rowsFor = (style: KeyboardStyle) => (style === "mac" ? MAC_ROWS : ROWS);
 
 export const ALL_KEYS: KeyDef[] = ROWS.flat();
 
