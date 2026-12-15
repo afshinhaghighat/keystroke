@@ -1,0 +1,58 @@
+[
+  {
+    "file": "voice/01.wav",
+    "text": "Most typing tests... sound like nothing.",
+    "start": 3.7,
+    "duration": 3.243,
+    "caption": false
+  },
+  {
+    "file": "voice/02.wav",
+    "text": "Typecast plays a real recording for every single key.",
+    "start": 7.4,
+    "duration": 4.39,
+    "caption": true
+  },
+  {
+    "file": "voice/03.wav",
+    "text": "Pick your sound: thock, linear, click, or soft.",
+    "start": 13.0,
+    "duration": 4.82,
+    "caption": true
+  },
+  {
+    "file": "voice/04.wav",
+    "text": "Type on a mechanical board, or a Mac.",
+    "start": 18.3,
+    "duration": 2.398,
+    "caption": false
+  },
+  {
+    "file": "voice/05.wav",
+    "text": "Six colorways to match your setup.",
+    "start": 21.2,
+    "duration": 2.345,
+    "caption": false
+  },
+  {
+    "file": "voice/06.wav",
+    "text": "Still typing with two fingers? Learn all ten.",
+    "start": 25.2,
+    "duration": 3.614,
+    "caption": true
+  },
+  {
+    "file": "voice/07.wav",
+    "text": "See your speed, live.",
+    "start": 29.4,
+    "duration": 1.998,
+    "caption": true
+  },
+  {
+    "file": "voice/08.wav",
+    "text": "Typecast. Type like you mean it.",
+    "start": 33.0,
+    "duration": 2.677,
+    "caption": false
+  }
+]
