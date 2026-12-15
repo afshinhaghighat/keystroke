@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { consistencyOf, type RunResult, type Sample, wpmOf } from "../lib/stats";
 
 export interface StrokeInfo {
@@ -40,7 +40,9 @@ export const SKIPPED = "\u0000";
 
 export function useTyping(opts: TypingOptions) {
   const optsRef = useRef(opts);
-  optsRef.current = opts;
+  useLayoutEffect(() => {
+    optsRef.current = opts;
+  });
 
   const [state, setState] = useState<TypingState>(() => initial(opts.text));
   const live = useRef({
@@ -156,7 +158,7 @@ export function useTyping(opts: TypingOptions) {
           l.typed = l.typed.slice(0, -1);
         }
         // Step back over letters that were skipped, to where the user left the word.
-        l.typed = l.typed.replace(/\u0000+$/, "");
+        while (l.typed.endsWith(SKIPPED)) l.typed = l.typed.slice(0, -1);
         setState((s) => ({ ...s, typed: l.typed, errorAt: null }));
         return;
       }
