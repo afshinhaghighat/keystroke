@@ -16,9 +16,9 @@
   <img src="public/og.png" alt="Typecast typing test with a lime-accented mechanical keyboard on screen" width="900" />
 </p>
 
-[![Watch the Typecast intro](media/typecast-intro-poster.jpg)](media/typecast-intro.mp4)
+[![Watch the Typecast intro](media/typecast-intro-poster.jpg)](https://typecast.afshin.dev/typecast-intro.mp4)
 
-▶ [Watch the 36-second intro](media/typecast-intro.mp4) (made with Remotion, source in [`video/`](video/)).
+▶ [Watch the 36-second intro](https://typecast.afshin.dev/typecast-intro.mp4) (made with Remotion, source in [`video/`](video/)).
 
 ## Features
 

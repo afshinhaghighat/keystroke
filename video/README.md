@@ -11,4 +11,4 @@ bun run studio   # preview and edit in the browser
 bun run render   # writes out/typecast-intro.mp4
 ```
 
-The rendered video lives at `../media/typecast-intro.mp4`.
+The rendered video lives at `../public/typecast-intro.mp4`, so the site serves it at https://typecast.afshin.dev/typecast-intro.mp4.
