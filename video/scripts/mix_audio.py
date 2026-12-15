@@ -59,6 +59,30 @@ mix += np.stack([pad, pad], axis=1)
 
 peak = np.abs(mix).max()
 mix *= 0.89 / peak
+
+# Narration (src/voiceover.json, from cut_voiceover.py): duck the keys and pad
+# to 40% under each line, with short ramps, then lay the voice on top.
+lines = json.load(open(os.path.join(HERE, "..", "src", "voiceover.json")))
+duck = np.ones(N)
+ramp = int(0.12 * SR)
+for v in lines:
+    a = max(0, int(v["start"] * SR) - ramp)
+    b = min(N, int((v["start"] + v["duration"]) * SR) + int(0.2 * SR))
+    duck[a:b] = np.minimum(duck[a:b], 0.4)
+duck = np.convolve(duck, np.ones(ramp) / ramp, mode="same")
+mix *= duck[:, None]
+for v in lines:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(HERE, "..", "public", v["file"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    voice = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    voice *= 0.8 / (np.abs(voice).max() + 1e-9)
+    a = int(v["start"] * SR)
+    end = min(N, a + len(voice))
+    mix[a:end] += voice[: end - a, None]
+over = np.abs(mix).max()
+if over > 0.97:
+    mix *= 0.97 / over
+
 pcm = (mix * 32767).astype(np.int16)
 out = os.path.join(HERE, "..", "public", "soundtrack.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", out], input=pcm.tobytes(), check=True)
