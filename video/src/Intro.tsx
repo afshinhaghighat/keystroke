@@ -46,8 +46,10 @@ const INK_DARK = "#e9ebf1";
 const INK_LIGHT = "#12151c";
 const FAINT_DARK = "#3c4150";
 const FAINT_LIGHT = "#aab0bc";
-const ACCENT = "#3b3bf2";
-const ACCENT_DARK = "#8a8aff";
+const ACCENT = "#629200";
+const ACCENT_DARK = "#c0f447";
+const BRAND = "#9dcb52";
+const GRAPHITE = "#16191f";
 const out = Easing.bezier(0.22, 1, 0.36, 1);
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -163,11 +165,11 @@ function Pill({ children, dark, style }: { children: ReactNode; dark?: boolean; 
 
 function Background() {
   const frame = useCurrentFrame();
-  const bg = interpolateColors(frame, [0, 500, 535, 948, 966], ["#07080b", "#0c0e13", "#eef1f5", "#eef1f5", ACCENT]);
+  const bg = interpolateColors(frame, [0, 500, 535, 948, 966], ["#07080b", "#0c0e13", "#eef1f5", "#eef1f5", GRAPHITE]);
   const themeIdx = Math.max(0, Math.min(5, Math.floor((frame - THEME_START) / THEME_STEP)));
   const inThemes = frame >= SCENES.themes[0] && frame < SCENES.themes[1];
   const theme = THEME_ORDER[themeIdx];
-  const glow = frame < 520 ? "rgb(110 110 255 / 0.16)" : inThemes && theme !== "studio" ? `${KEYBOARD_THEMES[theme].accent}33` : frame >= 960 ? "rgb(255 255 255 / 0.18)" : "rgb(59 59 242 / 0.10)";
+  const glow = frame < 520 ? "rgb(192 244 71 / 0.10)" : inThemes && theme !== "studio" ? `${KEYBOARD_THEMES[theme].accent}33` : frame >= 960 ? "rgb(157 203 82 / 0.22)" : "rgb(98 146 0 / 0.10)";
   const x = 50 + Math.sin(frame / 90) * 18;
   const y = 70 + Math.cos(frame / 110) * 10;
   return (
@@ -212,7 +214,7 @@ function Voice() {
   const [s] = SCENES.voice;
   const rise = spring({ frame: frame - s - 6, fps, config: { damping: 18, mass: 0.9 } });
   const pressed = pressedAt(VOICE_EVENTS, frame);
-  const lit = new Map([...pressed].map((c) => [c, "#6f6fff"]));
+  const lit = new Map([...pressed].map((c) => [c, ACCENT_DARK]));
   const chip = spring({ frame: frame - s - 110, fps, config: { damping: 200 } });
   return (
     <Scene range={SCENES.voice}>
@@ -426,17 +428,17 @@ function Outro() {
       <Centered style={{ gap: 28 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 34, transform: `scale(${0.6 + land * 0.4})`, opacity: Math.min(1, land * 1.5) }}>
           <svg height={150} style={{ transform: `translateY(${press}px)` }} viewBox="0 0 32 32" width={150}>
-            <rect fill="#ffffff" height="24" rx="7" width="26" x="3" y="5" />
-            <rect fill={ACCENT} height="16" rx="5" width="18" x="7" y="8" />
-            <path d="M12 11v10M12 16.5l5.5-5.5M14 15l4.5 6" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" />
+            <rect fill="#3a414e" height="26" rx="6" width="28" x="2" y="4" />
+            <rect fill={BRAND} height="19" rx="4.5" width="22" x="5" y="3" />
+            <path d="M14.2 7.5v8.3c0 1.4.8 2.1 2.2 2.1h1.8M11.6 10.4h6.2" stroke="#11150a" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
           </svg>
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 170, letterSpacing: "-0.05em", color: "#ffffff" }}>keystroke</div>
+          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 170, letterSpacing: "-0.05em", color: "#ffffff" }}>typecast</div>
         </div>
-        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 46, color: "rgb(255 255 255 / 0.82)", opacity: tag, transform: `translateY(${(1 - tag) * 18}px)` }}>
+        <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 46, color: ACCENT_DARK, opacity: tag, transform: `translateY(${(1 - tag) * 18}px)` }}>
           Type like you mean it.
         </div>
         <div style={{ marginTop: 30 }}>
-          <Typed caret="#ffffff" color="rgb(255 255 255 / 0.75)" events={urlEvents} faint="transparent" showRest={false} size={28} text={OUTRO_URL} />
+          <Typed caret={ACCENT_DARK} color="rgb(255 255 255 / 0.7)" events={urlEvents} faint="transparent" showRest={false} size={28} text={OUTRO_URL} />
         </div>
       </Centered>
     </Scene>

@@ -21,10 +21,10 @@ const STUDIO_DARK: Palette = {
   plate: "#0b0c10",
   alpha: "#4a505d",
   mod: "#2a2e36",
-  accent: "#6f6fff",
+  accent: "#c0f447",
   legendAlpha: "#e3e6ec",
   legendMod: "#a2a9b6",
-  legendAccent: "#ffffff",
+  legendAccent: "#131809",
 };
 const STUDIO_LIGHT: Palette = {
   caseTop: "#e4e7ec",
@@ -32,10 +32,10 @@ const STUDIO_LIGHT: Palette = {
   plate: "#2b2f38",
   alpha: "#f3f4f6",
   mod: "#a9b0bd",
-  accent: "#3b3bf2",
+  accent: "#629200",
   legendAlpha: "#3a404c",
   legendMod: "#ffffff",
-  legendAccent: "#ffffff",
+  legendAccent: "#0f1405",
 };
 const MAC_LIGHT: Palette = { ...STUDIO_LIGHT, caseTop: "#e9ebee", caseBottom: "#d4d7dd", alpha: "#fcfcfd", mod: "#fcfcfd", legendAlpha: "#4b505a", legendMod: "#4b505a" };
 
@@ -211,7 +211,7 @@ function Cap({ k, w, h, p, down, color, dim }: CapProps) {
 
 function Flat({ k, w, h, p, down, color, dim }: CapProps) {
   const fill = color ?? p.alpha;
-  const legend = color ? (color === p.accent ? "#ffffff" : "#1f2430") : p.legendAlpha;
+  const legend = color ? (color === p.accent ? p.legendAccent : "#1f2430") : p.legendAlpha;
   const mod = isMod(k) && k.width > 1;
   const right = ["Backspace", "Enter", "ShiftRight", "MetaRight", "AltRight"].includes(k.code);
   const small = k.half || isMod(k);
