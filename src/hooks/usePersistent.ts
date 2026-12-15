@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const PREFIX = "keystroke:";
+const PREFIX = "typecast:";
 
 export function readStored<T>(key: string, fallback: T): T {
   try {

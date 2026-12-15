@@ -1,5 +1,5 @@
 /** Lifetime keystroke count, kept in localStorage and shared via a tiny store. */
-const KEY = "keystroke:count";
+const KEY = "typecast:count";
 const listeners = new Set<() => void>();
 let count = (() => {
   try {
