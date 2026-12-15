@@ -2,5 +2,5 @@
   <title>Typecast</title>
   <rect fill="#2a2f3a" x="2" y="4" width="28" height="26" rx="6"/>
   <rect fill="#9dcb52" x="5" y="3" width="22" height="19" rx="4.5"/>
-  <path d="M14.2 7.5v8.3c0 1.4.8 2.1 2.2 2.1h1.8M11.6 10.4h6.2" stroke="#11150a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15.2 6.4v9.6a2.2 2.2 0 0 0 2.2 2.2h1.8M12.2 10.4h7" stroke="#11150a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
