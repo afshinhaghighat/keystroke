@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { type ThemeChoice, useSettings } from "../hooks/settings";
+import { type ThemeChoice, useSettings } from "../hooks/useSettings";
 import type { SoundProfile } from "../lib/sound";
 import { playStroke } from "../lib/sound";
 import { Switch } from "./Switch";

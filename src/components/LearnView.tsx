@@ -73,6 +73,7 @@ export function LearnView({ paused }: { paused: boolean }) {
     const index = drill.type === "lesson" ? LESSONS.indexOf(drill.lesson) : -1;
     return (
       <LessonRunner
+        key={drill.type === "lesson" ? drill.lesson.id : `weak-${drill.keys.join("")}`}
         drill={drill}
         hasNext={index >= 0 && index < LESSONS.length - 1}
         onComplete={onComplete}

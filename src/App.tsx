@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Header } from "./components/Header";
 import { LearnView } from "./components/LearnView";
 import { TestView } from "./components/TestView";
-import { useSettings } from "./hooks/settings";
+import { useSettings } from "./hooks/useSettings";
 
 export default function App() {
   const { learn } = useSettings();

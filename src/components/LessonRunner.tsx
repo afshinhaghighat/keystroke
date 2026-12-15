@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSettings } from "../hooks/settings";
+import { useSettings } from "../hooks/useSettings";
 import { type StrokeInfo, useTyping } from "../hooks/useTyping";
 import { FINGER_NAMES, strokeFor } from "../lib/layout";
 import { type Lesson, lessonChars, lessonText, PASS_ACCURACY, starsFor, weakKeyText } from "../lib/lessons";
@@ -27,11 +27,6 @@ export function LessonRunner({ drill, hasNext, paused, onStroke, onComplete, onN
   const settings = useSettings();
   const [text, setText] = useState(() => textFor(drill));
   const [result, setResult] = useState<RunResult | null>(null);
-
-  useEffect(() => {
-    setText(textFor(drill));
-    setResult(null);
-  }, [drill]);
 
   const handleStroke = useCallback(
     (s: StrokeInfo) => {

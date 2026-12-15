@@ -1,4 +1,4 @@
-import { useSettings } from "../hooks/settings";
+import { useSettings } from "../hooks/useSettings";
 import { Logo } from "./Logo";
 import { SettingsMenu } from "./SettingsMenu";
 import { Switch } from "./Switch";
