@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Header } from "./components/Header";
+import { Header, KeystrokeCounter } from "./components/Header";
 import { LearnView } from "./components/LearnView";
 import { TestView } from "./components/TestView";
 import { useKeySounds } from "./hooks/useKeySounds";
@@ -16,7 +16,9 @@ export default function App() {
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-8">
         {learn ? <LearnView paused={settingsOpen} /> : <TestView paused={settingsOpen} />}
       </main>
-      <footer className="flex justify-center gap-3 px-6 py-6 font-semibold text-faint text-xs">
+      <footer className="flex flex-wrap justify-center gap-3 px-6 py-6 font-semibold text-faint text-xs">
+        <KeystrokeCounter />
+        <span aria-hidden>·</span>
         <span>
           Made by{" "}
           <a className="text-muted hover:text-accent" href="https://afshin.dev" rel="noopener noreferrer" target="_blank">
