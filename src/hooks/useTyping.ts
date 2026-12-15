@@ -85,6 +85,16 @@ export function useTyping(opts: TypingOptions) {
     l.finished = true;
     const ms = Math.max(1, performance.now() - l.startedAt);
     const correct = correctCount();
+    // Plot the final partial second too.
+    const tail = ms / 1000 - l.samples.length;
+    if (tail > 0.2 && l.secondStrokes) {
+      l.samples.push({
+        t: Math.round((ms / 1000) * 10) / 10,
+        wpm: wpmOf(correct, ms),
+        raw: (l.secondStrokes / 5) * (60 / tail),
+        errors: l.secondMistakes,
+      });
+    }
     const result: RunResult = {
       wpm: wpmOf(correct, ms),
       raw: wpmOf(l.strokes, ms),
