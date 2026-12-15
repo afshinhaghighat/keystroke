@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="public/favicon.svg" width="64" height="64" alt="Keystroke logo" />
+  <img src="public/favicon.svg" width="64" height="64" alt="Typecast logo" />
 </p>
 
-<h1 align="center">keystroke</h1>
+<h1 align="center">typecast</h1>
 
 <p align="center">
   Test your typing speed, or learn to type with all ten fingers.
 </p>
 
 <p align="center">
-  <img src="public/og.png" alt="Keystroke typing test with a finger-colored on-screen keyboard" width="900" />
+  <img src="public/og.png" alt="Typecast typing test with a lime-accented mechanical keyboard on screen" width="900" />
 </p>
 
-[![Watch the Keystroke intro](media/keystroke-intro-poster.jpg)](media/keystroke-intro.mp4)
+[![Watch the Typecast intro](media/typecast-intro-poster.jpg)](media/typecast-intro.mp4)
 
-▶ [Watch the 36-second intro](media/keystroke-intro.mp4) (made with Remotion, source in [`video/`](video/)).
+▶ [Watch the 36-second intro](media/typecast-intro.mp4) (made with Remotion, source in [`video/`](video/)).
 
 ## Features
 
