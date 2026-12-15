@@ -430,7 +430,7 @@ function Outro() {
           <svg height={150} style={{ transform: `translateY(${press}px)` }} viewBox="0 0 32 32" width={150}>
             <rect fill="#3a414e" height="26" rx="6" width="28" x="2" y="4" />
             <rect fill={BRAND} height="19" rx="4.5" width="22" x="5" y="3" />
-            <path d="M14.2 7.5v8.3c0 1.4.8 2.1 2.2 2.1h1.8M11.6 10.4h6.2" stroke="#11150a" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
+            <path d="M15.2 6.4v9.6a2.2 2.2 0 0 0 2.2 2.2h1.8M12.2 10.4h7" fill="none" stroke="#11150a" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.6" />
           </svg>
           <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 170, letterSpacing: "-0.05em", color: "#ffffff" }}>typecast</div>
         </div>
