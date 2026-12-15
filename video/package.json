@@ -1,0 +1,23 @@
+{
+  "name": "keystroke-intro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "audio": "bun scripts/export-events.ts && python3 scripts/mix_audio.py",
+    "render": "remotion render src/index.ts Intro out/keystroke-intro.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@remotion/cli": "^4.0.550",
+    "react": "^19",
+    "react-dom": "^19",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  }
+}
