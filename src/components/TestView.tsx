@@ -38,9 +38,9 @@ export function TestView({ paused }: { paused: boolean }) {
 
   const onStroke = useCallback(
     (s: StrokeInfo) => {
-      if (!s.correct) playError(settings.sound, settings.volume);
+      if (!s.correct) playError(settings.muted ? 0 : settings.volume);
     },
-    [settings.sound, settings.volume]
+    [settings.muted, settings.volume]
   );
 
   const onFinish = useCallback(

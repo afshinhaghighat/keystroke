@@ -30,10 +30,10 @@ export function LessonRunner({ drill, hasNext, paused, onStroke, onComplete, onN
 
   const handleStroke = useCallback(
     (s: StrokeInfo) => {
-      if (!s.correct) playError(settings.sound, settings.volume);
+      if (!s.correct) playError(settings.muted ? 0 : settings.volume);
       onStroke(s);
     },
-    [settings.sound, settings.volume, onStroke]
+    [settings.muted, settings.volume, onStroke]
   );
 
   const handleFinish = useCallback(

@@ -5,6 +5,8 @@ import { usePersistent } from "./usePersistent";
 const DEFAULTS: Settings = {
   theme: "system",
   sound: "thock",
+  muted: false,
+  keyboardTheme: "studio",
   keyboardStyle: "mechanical",
   volume: 0.6,
   showKeyboard: true,
@@ -15,6 +17,8 @@ const DEFAULTS: Settings = {
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = usePersistent<Settings>("settings", DEFAULTS);
   const merged = { ...DEFAULTS, ...settings };
+  // Older versions stored sound: "off" instead of a separate mute switch.
+  if ((merged.sound as string) === "off") Object.assign(merged, { sound: "thock", muted: true });
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
