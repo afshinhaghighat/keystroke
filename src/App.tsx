@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Header } from "./components/Header";
 import { LearnView } from "./components/LearnView";
 import { TestView } from "./components/TestView";
+import { useKeySounds } from "./hooks/useKeySounds";
 import { useSettings } from "./hooks/useSettings";
 
 export default function App() {
   const { learn } = useSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  useKeySounds();
 
   return (
     <div className="flex min-h-dvh flex-col">

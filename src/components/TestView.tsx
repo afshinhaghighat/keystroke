@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 import { usePersistent } from "../hooks/usePersistent";
 import { type StrokeInfo, useTyping } from "../hooks/useTyping";
 import { QUOTES } from "../lib/quotes";
-import { playStroke } from "../lib/sound";
+import { playError } from "../lib/sound";
 import type { RunResult } from "../lib/stats";
 import { pick, randomWords } from "../lib/words";
 import { Keyboard } from "./Keyboard";
@@ -37,7 +37,9 @@ export function TestView({ paused }: { paused: boolean }) {
   const label = labelOf(config);
 
   const onStroke = useCallback(
-    (s: StrokeInfo) => playStroke(settings.sound, settings.volume, s.correct ? (s.expected === " " ? "space" : "key") : "error"),
+    (s: StrokeInfo) => {
+      if (!s.correct) playError(settings.sound, settings.volume);
+    },
     [settings.sound, settings.volume]
   );
 

@@ -3,7 +3,7 @@ import { useSettings } from "../hooks/useSettings";
 import { type StrokeInfo, useTyping } from "../hooks/useTyping";
 import { FINGER_NAMES, strokeFor } from "../lib/layout";
 import { type Lesson, lessonChars, lessonText, PASS_ACCURACY, starsFor, weakKeyText } from "../lib/lessons";
-import { playStroke } from "../lib/sound";
+import { playError } from "../lib/sound";
 import type { RunResult } from "../lib/stats";
 import { Hands } from "./Hands";
 import { Keyboard } from "./Keyboard";
@@ -30,7 +30,7 @@ export function LessonRunner({ drill, hasNext, paused, onStroke, onComplete, onN
 
   const handleStroke = useCallback(
     (s: StrokeInfo) => {
-      playStroke(settings.sound, settings.volume, s.correct ? (s.expected === " " ? "space" : "key") : "error");
+      if (!s.correct) playError(settings.sound, settings.volume);
       onStroke(s);
     },
     [settings.sound, settings.volume, onStroke]
