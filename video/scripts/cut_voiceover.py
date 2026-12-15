@@ -1,30 +1,44 @@
-"""Cut the narrator's single take (assets/voiceover-take.mp3) into one clip per
-line, tighten long pauses, speed it up a touch, and lay the lines out on the
-intro's timeline. Writes public/voice/NN.wav and src/voiceover.json, which
-script.ts (captions) and mix_audio.py (soundtrack) both read.
+"""Cut the narrator's single take (assets/voiceover-take.mp3) into short pieces
+and pin each one to the frame where its matching picture appears: a profile
+name sounds as that profile lights up, "or a Mac" lands on the switch, and so
+on. Writes public/voice/<id>.wav and src/voiceover.json, which script.ts
+(captions and on-screen cue frames) and mix_audio.py (soundtrack) both read.
 Needs numpy and ffmpeg."""
 import json, os, subprocess
 import numpy as np
 
 SR = 48000
+FPS = 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 TAKE = os.path.join(ROOT, "assets", "voiceover-take.mp3")
 TEMPO = 1.08          # a little brisker than the raw read
-MAX_PAUSE = 0.28      # longest pause kept inside a line, in seconds
+MAX_PAUSE = 0.28      # longest pause kept inside a piece, in seconds
 
-# (start, end) in the take, the line, where it should start in the video (s),
-# and whether to caption it (lines already written on screen are not).
-LINES = [
-    (0.00, 3.98, "Most typing tests... sound like nothing.", 3.7, False),
-    (5.15, 9.95, "Typecast plays a real recording for every single key.", 7.4, True),
-    (10.80, 17.05, "Pick your sound: thock, linear, click, or soft.", 13.0, True),
-    (18.05, 20.75, "Type on a mechanical board, or a Mac.", 18.3, False),
-    (21.40, 23.97, "Six colorways to match your setup.", 21.2, False),
-    (24.62, 28.98, "Still typing with two fingers? Learn all ten.", 25.2, True),
-    (29.40, 31.98, "See your speed, live.", 29.4, True),
-    (32.85, 36.00, "Typecast. Type like you mean it.", 33.0, False),
+# id, (start, end) in the take, the video frame the piece starts on, its words.
+# Frames match script.ts / Intro.tsx: profile highlights at 404/430/456/482,
+# style switch at 570, logo landing at 968.
+CLIPS = [
+    ("silent-1", 0.00, 1.72, 109, "Most typing tests"),
+    ("silent-2", 2.42, 3.98, 158, "sound like nothing."),
+    ("voice", 5.15, 9.95, 222, "Typecast plays a real recording for every single key."),
+    ("pick", 10.80, 11.92, 362, "Pick your sound:"),
+    ("thock", 12.74, 13.54, 404, "thock,"),
+    ("linear", 13.80, 14.44, 430, "linear,"),
+    ("click", 14.92, 15.55, 456, "click,"),
+    ("soft", 15.93, 16.96, 474, "or soft."),
+    ("mech", 18.15, 19.78, 515, "Type on a mechanical board,"),
+    ("mac", 19.90, 20.72, 561, "or a Mac."),
+    ("themes", 21.40, 23.97, 633, "Six colorways to match your setup."),
+    ("fingers", 24.62, 26.82, 707, "Still typing with two fingers?"),
+    ("learn", 27.44, 28.98, 768, "Learn all ten."),
+    ("speed", 29.40, 31.98, 882, "See your speed, live."),
+    ("name", 32.90, 33.82, 967, "Typecast."),
+    ("tagline", 34.30, 35.95, 994, "Type like you mean it."),
 ]
+
+# Subtitles for what is not already written on screen (grouped pieces).
+CAPTIONS = [["voice"], ["pick", "thock", "linear", "click", "soft"], ["fingers"], ["speed"]]
 
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", TAKE, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                      capture_output=True, check=True).stdout
@@ -53,31 +67,42 @@ def tighten(x):
 
 
 def trim(x):
-    """Drop leading and trailing silence, keeping 30 ms of air."""
+    """Drop leading and trailing silence, keeping 20 ms of air."""
     loud = np.nonzero(np.abs(x) > 10 ** (-45 / 20))[0]
-    pad = int(0.03 * SR)
+    pad = int(0.02 * SR)
     return x[max(0, loud[0] - pad): loud[-1] + pad] if len(loud) else x
 
 
 out_dir = os.path.join(ROOT, "public", "voice")
 os.makedirs(out_dir, exist_ok=True)
-manifest, prev_end = [], 0.0
-for n, (a, b, text, target, caption) in enumerate(LINES, 1):
+for f in os.listdir(out_dir):
+    os.remove(os.path.join(out_dir, f))
+
+clips, prev_end = [], 0.0
+for cid, a, b, frame, text in CLIPS:
     clip = trim(tighten(take[int(a * SR): int(b * SR)]))
-    fade = int(0.015 * SR)
+    fade = int(0.01 * SR)
     clip[:fade] *= np.linspace(0, 1, fade)
     clip[-fade:] *= np.linspace(1, 0, fade)
-    path = os.path.join(out_dir, f"{n:02d}.wav")
+    path = os.path.join(out_dir, f"{cid}.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-af", f"atempo={TEMPO}", "-ar", str(SR), path], input=clip.tobytes(), check=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                                capture_output=True, text=True, check=True).stdout)
-    start = max(target, prev_end + 0.25)
+    start = frame / FPS
+    if start < prev_end - 0.02:
+        print(f"  ! {cid} overlaps the previous piece by {prev_end - start:.2f}s")
     prev_end = start + dur
-    manifest.append({"file": f"voice/{n:02d}.wav", "text": text, "start": round(start, 3),
-                     "duration": round(dur, 3), "caption": caption})
-    print(f"{n:02d}  {start:5.2f}-{prev_end:5.2f}s  {text}")
+    clips.append({"id": cid, "file": f"voice/{cid}.wav", "text": text, "start": round(start, 3), "duration": round(dur, 3)})
+    print(f"{cid:9s} {start:5.2f}-{prev_end:5.2f}s  {text}")
+
+by_id = {c["id"]: c for c in clips}
+captions = []
+for group in CAPTIONS:
+    first, last = by_id[group[0]], by_id[group[-1]]
+    text = " ".join(by_id[g]["text"] for g in group)
+    captions.append({"text": text[0].upper() + text[1:], "start": first["start"], "end": round(last["start"] + last["duration"], 3)})
 
 with open(os.path.join(ROOT, "src", "voiceover.json"), "w") as f:
-    json.dump(manifest, f, indent=2)
+    json.dump({"clips": clips, "captions": captions}, f, indent=2)
     f.write("\n")

@@ -62,7 +62,7 @@ mix *= 0.89 / peak
 
 # Narration (src/voiceover.json, from cut_voiceover.py): duck the keys and pad
 # to 40% under each line, with short ramps, then lay the voice on top.
-lines = json.load(open(os.path.join(HERE, "..", "src", "voiceover.json")))
+lines = json.load(open(os.path.join(HERE, "..", "src", "voiceover.json")))["clips"]
 duck = np.ones(N)
 ramp = int(0.12 * SR)
 for v in lines:

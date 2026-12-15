@@ -1,58 +1,138 @@
-[
-  {
-    "file": "voice/01.wav",
-    "text": "Most typing tests... sound like nothing.",
-    "start": 3.7,
-    "duration": 3.243,
-    "caption": false
-  },
-  {
-    "file": "voice/02.wav",
-    "text": "Typecast plays a real recording for every single key.",
-    "start": 7.4,
-    "duration": 4.39,
-    "caption": true
-  },
-  {
-    "file": "voice/03.wav",
-    "text": "Pick your sound: thock, linear, click, or soft.",
-    "start": 13.0,
-    "duration": 4.82,
-    "caption": true
-  },
-  {
-    "file": "voice/04.wav",
-    "text": "Type on a mechanical board, or a Mac.",
-    "start": 18.3,
-    "duration": 2.398,
-    "caption": false
-  },
-  {
-    "file": "voice/05.wav",
-    "text": "Six colorways to match your setup.",
-    "start": 21.2,
-    "duration": 2.345,
-    "caption": false
-  },
-  {
-    "file": "voice/06.wav",
-    "text": "Still typing with two fingers? Learn all ten.",
-    "start": 25.2,
-    "duration": 3.614,
-    "caption": true
-  },
-  {
-    "file": "voice/07.wav",
-    "text": "See your speed, live.",
-    "start": 29.4,
-    "duration": 1.998,
-    "caption": true
-  },
-  {
-    "file": "voice/08.wav",
-    "text": "Typecast. Type like you mean it.",
-    "start": 33.0,
-    "duration": 2.677,
-    "caption": false
-  }
-]
+{
+  "clips": [
+    {
+      "id": "silent-1",
+      "file": "voice/silent-1.wav",
+      "text": "Most typing tests",
+      "start": 3.633,
+      "duration": 1.596
+    },
+    {
+      "id": "silent-2",
+      "file": "voice/silent-2.wav",
+      "text": "sound like nothing.",
+      "start": 5.267,
+      "duration": 1.455
+    },
+    {
+      "id": "voice",
+      "file": "voice/voice.wav",
+      "text": "Typecast plays a real recording for every single key.",
+      "start": 7.4,
+      "duration": 4.369
+    },
+    {
+      "id": "pick",
+      "file": "voice/pick.wav",
+      "text": "Pick your sound:",
+      "start": 12.067,
+      "duration": 0.998
+    },
+    {
+      "id": "thock",
+      "file": "voice/thock.wav",
+      "text": "thock,",
+      "start": 13.467,
+      "duration": 0.754
+    },
+    {
+      "id": "linear",
+      "file": "voice/linear.wav",
+      "text": "linear,",
+      "start": 14.333,
+      "duration": 0.602
+    },
+    {
+      "id": "click",
+      "file": "voice/click.wav",
+      "text": "click,",
+      "start": 15.2,
+      "duration": 0.594
+    },
+    {
+      "id": "soft",
+      "file": "voice/soft.wav",
+      "text": "or soft.",
+      "start": 15.8,
+      "duration": 0.967
+    },
+    {
+      "id": "mech",
+      "file": "voice/mech.wav",
+      "text": "Type on a mechanical board,",
+      "start": 17.167,
+      "duration": 1.523
+    },
+    {
+      "id": "mac",
+      "file": "voice/mac.wav",
+      "text": "or a Mac.",
+      "start": 18.7,
+      "duration": 0.756
+    },
+    {
+      "id": "themes",
+      "file": "voice/themes.wav",
+      "text": "Six colorways to match your setup.",
+      "start": 21.1,
+      "duration": 2.314
+    },
+    {
+      "id": "fingers",
+      "file": "voice/fingers.wav",
+      "text": "Still typing with two fingers?",
+      "start": 23.567,
+      "duration": 2.004
+    },
+    {
+      "id": "learn",
+      "file": "voice/learn.wav",
+      "text": "Learn all ten.",
+      "start": 25.6,
+      "duration": 1.425
+    },
+    {
+      "id": "speed",
+      "file": "voice/speed.wav",
+      "text": "See your speed, live.",
+      "start": 29.4,
+      "duration": 1.975
+    },
+    {
+      "id": "name",
+      "file": "voice/name.wav",
+      "text": "Typecast.",
+      "start": 32.233,
+      "duration": 0.858
+    },
+    {
+      "id": "tagline",
+      "file": "voice/tagline.wav",
+      "text": "Type like you mean it.",
+      "start": 33.133,
+      "duration": 1.536
+    }
+  ],
+  "captions": [
+    {
+      "text": "Typecast plays a real recording for every single key.",
+      "start": 7.4,
+      "end": 11.769
+    },
+    {
+      "text": "Pick your sound: thock, linear, click, or soft.",
+      "start": 12.067,
+      "end": 16.767
+    },
+    {
+      "text": "Still typing with two fingers?",
+      "start": 23.567,
+      "end": 25.571
+    },
+    {
+      "text": "See your speed, live.",
+      "start": 29.4,
+      "end": 31.375
+    }
+  ]
+}
