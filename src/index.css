@@ -45,9 +45,22 @@
   --f-index-r: #fcd56b;
   --f-thumb: #d4dae4;
 
-  --key-face: #ffffff;
-  --key-side: #cfd5df;
-  --key-text: #3d4350;
+  /* Mechanical board, light colorway: silver case, white alphas, grey mods. */
+  --case-top: #e4e7ec;
+  --case-bottom: #c6cbd4;
+  --plate: #2b2f38;
+  --cap-alpha: #f3f4f6;
+  --cap-mod: #a9b0bd;
+  --cap-accent: var(--accent);
+  --legend-alpha: #3a404c;
+  --legend-mod: #ffffff;
+  --legend-accent: #ffffff;
+
+  /* Mac-style slab, silver. */
+  --slab-top: #e9ebee;
+  --slab-bottom: #d4d7dd;
+  --flat-key: #fcfcfd;
+  --flat-legend: #4b505a;
   color-scheme: light;
 }
 
@@ -72,9 +85,22 @@
   --f-index-r: #c79a2a;
   --f-thumb: #3a4150;
 
-  --key-face: #1d212b;
-  --key-side: #0a0c11;
-  --key-text: #b9bfcc;
+  /* Mechanical board, dark colorway: graphite case, slate alphas, charcoal mods. */
+  --case-top: #23262e;
+  --case-bottom: #15171c;
+  --plate: #0b0c10;
+  --cap-alpha: #4a505d;
+  --cap-mod: #2a2e36;
+  --cap-accent: #6f6fff;
+  --legend-alpha: #e3e6ec;
+  --legend-mod: #a2a9b6;
+  --legend-accent: #ffffff;
+
+  /* Mac-style slab, space gray. */
+  --slab-top: #45484f;
+  --slab-bottom: #2f3136;
+  --flat-key: #1d1e22;
+  --flat-legend: #d6d8dd;
   color-scheme: dark;
 }
 
