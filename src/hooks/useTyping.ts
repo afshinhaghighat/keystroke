@@ -35,6 +35,9 @@ export interface TypingState {
 
 const IGNORED = new Set(["Tab", "Escape", "Enter"]);
 
+/** Placeholder stored for letters skipped by jumping to the next word. */
+export const SKIPPED = "\u0000";
+
 export function useTyping(opts: TypingOptions) {
   const optsRef = useRef(opts);
   optsRef.current = opts;
@@ -137,11 +140,13 @@ export function useTyping(opts: TypingOptions) {
         e.preventDefault();
         if (o.strict || !l.typed.length) return;
         if (e.altKey || e.ctrlKey) {
-          const trimmed = l.typed.replace(/\S+\s*$/, "");
+          const trimmed = l.typed.replace(/[^ ]+ ?$/, "");
           l.typed = trimmed === l.typed ? l.typed.slice(0, -1) : trimmed;
         } else {
           l.typed = l.typed.slice(0, -1);
         }
+        // Step back over letters that were skipped, to where the user left the word.
+        l.typed = l.typed.replace(/\u0000+$/, "");
         setState((s) => ({ ...s, typed: l.typed, errorAt: null }));
         return;
       }
@@ -168,6 +173,24 @@ export function useTyping(opts: TypingOptions) {
       if (o.strict && !correct) {
         setState((s) => ({ ...s, errorAt: pos }));
         return;
+      }
+
+      if (!o.strict) {
+        // Extra letters past the end of a word: count the mistake, don't shift the text.
+        if (expected === " " && e.key !== " ") {
+          setState((s) => ({ ...s, errorAt: pos }));
+          return;
+        }
+        // Space mid-word: jump to the next word, marking the rest of this one as skipped.
+        if (e.key === " " && expected !== " ") {
+          const nextSpace = l.target.indexOf(" ", pos);
+          const end = nextSpace === -1 ? l.target.length : nextSpace;
+          l.typed += SKIPPED.repeat(end - pos);
+          if (nextSpace !== -1) l.typed += " ";
+          setState((s) => ({ ...s, typed: l.typed, errorAt: null }));
+          if (!o.timeLimit && l.typed.length >= l.target.length) finish();
+          return;
+        }
       }
 
       l.typed += e.key;

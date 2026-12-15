@@ -58,10 +58,12 @@ export function TextDisplay({ target, typed, typing, errorAt, lines = 3, size = 
               const i = w.start + j;
               let cls = "text-faint";
               if (i < pos) {
-                const ok = typed[i] === ch;
-                cls = ok ? "text-ink" : ch === " " ? "bg-bad/25 rounded-sm" : "text-bad underline decoration-2 underline-offset-[6px]";
+                const t = typed[i];
+                if (t === ch) cls = "text-ink";
+                else if (t === "\u0000") cls = "text-faint underline decoration-bad decoration-2 underline-offset-[6px]";
+                else cls = ch === " " ? "bg-bad/25 rounded-sm" : "text-bad underline decoration-2 underline-offset-[6px]";
               }
-              if (i === errorAt) cls = "nudge inline-block text-bad bg-bad/15 rounded-sm";
+              if (i === errorAt) cls = "nudge inline-block rounded-sm bg-bad/15 text-bad";
               return (
                 <span className={cls} key={i} ref={i === pos ? caretRef : undefined}>
                   {ch}
