@@ -5,6 +5,7 @@
  */
 import { random } from "remotion";
 import { strokeFor } from "../../src/lib/layout";
+import voiceover from "./voiceover.json";
 
 export const FPS = 30;
 export const DURATION = 1080; // 36 s
@@ -103,6 +104,16 @@ export const ALL_EVENTS: KeyEvent[] = [
 ].sort((a, b) => a.frame - b.frame);
 
 /** Codes held down at a frame, from a list of events. */
+/** Narration (written by scripts/cut_voiceover.py): subtitles as frame ranges. */
+export const CAPTIONS = voiceover.captions.map((c) => ({ text: c.text, from: Math.round(c.start * FPS), to: Math.round(c.end * FPS) }));
+
+/** The frame a narration piece starts on, so on-screen text can appear as it is spoken. */
+export function cue(id: string) {
+  const clip = voiceover.clips.find((c) => c.id === id);
+  if (!clip) throw new Error(`no narration piece "${id}"`);
+  return Math.round(clip.start * FPS);
+}
+
 export function pressedAt(events: KeyEvent[], frame: number) {
   const set = new Set<string>();
   for (const e of events) if (frame >= e.frame && frame < e.up) set.add(e.code);

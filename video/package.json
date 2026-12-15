@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "voice": "python3 scripts/cut_voiceover.py",
     "audio": "bun scripts/export-events.ts && python3 scripts/mix_audio.py",
     "render": "remotion render src/index.ts Intro out/typecast-intro.mp4 --codec=h264 --crf=18"
   },
