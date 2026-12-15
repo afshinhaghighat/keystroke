@@ -1,11 +1,13 @@
 import { useEffect, useRef } from "react";
 import { type ThemeChoice, useSettings } from "../hooks/useSettings";
+import { KEYBOARD_THEMES, type KeyboardTheme } from "../lib/keyboard-themes";
 import type { KeyboardStyle } from "../lib/layout";
-import { playKey, preloadSounds, type SoundProfile } from "../lib/sound";
+import { playKey, preloadSounds, SOUND_PROFILES, type SoundProfile } from "../lib/sound";
 import { Switch } from "./Switch";
 
 /** Type a short burst so the user hears the profile. */
 function preview(sound: SoundProfile, volume: number) {
+  preloadSounds(sound);
   ["KeyJ", "KeyK", "Space", "KeyL"].forEach((code, i) => {
     setTimeout(() => playKey(sound, volume, code, "down"), i * 110 + 20);
     setTimeout(() => playKey(sound, volume, code, "up"), i * 110 + 85);
@@ -36,7 +38,9 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
+      // The menu's own toggle button lives in the parent; let it handle its clicks.
+      const area = ref.current?.parentElement ?? ref.current;
+      if (area && !area.contains(e.target as Node)) onClose();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -64,23 +68,26 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
       <Field label="Keyboard">
         <Segmented<KeyboardStyle>
           onChange={(keyboardStyle) => {
-            const sound: SoundProfile = s.sound === "off" ? "off" : keyboardStyle === "mac" ? "soft" : "thock";
+            // Pair each style with a matching sound, unless the user picked one deliberately.
+            const sound: SoundProfile =
+              keyboardStyle === "mac" ? "soft" : s.sound === "soft" ? "thock" : s.sound;
             s.update({ keyboardStyle, sound });
-            preloadSounds(sound);
-            preview(sound, s.volume);
+            if (!s.muted) preview(sound, s.volume);
           }}
           options={["mechanical", "mac"]}
           value={s.keyboardStyle}
         />
       </Field>
+      <Field label="Keyboard theme">
+        <ThemePicker onChange={(keyboardTheme) => s.update({ keyboardTheme })} value={s.keyboardTheme} />
+      </Field>
       <Field label="Key sound">
         <Segmented<SoundProfile>
           onChange={(sound) => {
-            s.update({ sound });
-            preloadSounds(sound);
+            s.update({ sound, muted: false });
             preview(sound, s.volume);
           }}
-          options={["thock", "click", "soft", "off"]}
+          options={SOUND_PROFILES}
           value={s.sound}
         />
       </Field>
@@ -100,6 +107,34 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
         <Switch checked={s.showKeyboard} label="Show keyboard in tests" onChange={(showKeyboard) => s.update({ showKeyboard })} />
         <Switch checked={s.fingerColors} label="Finger colors in tests" onChange={(fingerColors) => s.update({ fingerColors })} />
       </div>
+    </div>
+  );
+}
+
+const STUDIO_SWATCH = { label: "Studio", alpha: "var(--cap-alpha)", mod: "var(--cap-mod)", accent: "var(--accent)", caseTop: "var(--case-top)" };
+
+function ThemePicker({ value, onChange }: { value: KeyboardTheme; onChange: (t: KeyboardTheme) => void }) {
+  const themes: [KeyboardTheme, typeof STUDIO_SWATCH][] = [["studio", STUDIO_SWATCH], ...Object.entries(KEYBOARD_THEMES) as [KeyboardTheme, typeof STUDIO_SWATCH][]];
+  return (
+    <div className="grid grid-cols-3 gap-2">
+      {themes.map(([id, c]) => (
+        <button
+          aria-pressed={value === id}
+          className={`flex flex-col items-center gap-1.5 rounded-2xl p-2 font-bold text-[11px] transition-colors ${
+            value === id ? "bg-sunken text-ink ring-2 ring-accent" : "text-muted hover:bg-sunken hover:text-ink"
+          }`}
+          key={id}
+          onClick={() => onChange(id)}
+          type="button"
+        >
+          <span className="flex gap-1 rounded-lg p-1.5" style={{ background: c.caseTop }}>
+            <span className="size-3.5 rounded-[4px]" style={{ background: c.alpha }} />
+            <span className="size-3.5 rounded-[4px]" style={{ background: c.mod }} />
+            <span className="size-3.5 rounded-[4px]" style={{ background: c.accent }} />
+          </span>
+          {c.label}
+        </button>
+      ))}
     </div>
   );
 }
