@@ -104,10 +104,15 @@ export const ALL_EVENTS: KeyEvent[] = [
 ].sort((a, b) => a.frame - b.frame);
 
 /** Codes held down at a frame, from a list of events. */
-/** Narration lines (written by scripts/cut_voiceover.py), as frame ranges for the captions. */
-export const CAPTIONS = voiceover
-  .filter((v) => v.caption)
-  .map((v) => ({ text: v.text, from: Math.round(v.start * FPS), to: Math.round((v.start + v.duration) * FPS) }));
+/** Narration (written by scripts/cut_voiceover.py): subtitles as frame ranges. */
+export const CAPTIONS = voiceover.captions.map((c) => ({ text: c.text, from: Math.round(c.start * FPS), to: Math.round(c.end * FPS) }));
+
+/** The frame a narration piece starts on, so on-screen text can appear as it is spoken. */
+export function cue(id: string) {
+  const clip = voiceover.clips.find((c) => c.id === id);
+  if (!clip) throw new Error(`no narration piece "${id}"`);
+  return Math.round(clip.start * FPS);
+}
 
 export function pressedAt(events: KeyEvent[], frame: number) {
   const set = new Set<string>();

@@ -20,6 +20,7 @@ import { KEYBOARD_THEMES } from "../../src/lib/keyboard-themes";
 import { Keyboard, paletteFor } from "./Keyboard";
 import {
   CAPTIONS,
+  cue,
   type KeyEvent,
   LEARN_EVENTS,
   OPEN_EVENTS,
@@ -202,8 +203,8 @@ function Silent() {
         <Keyboard palette={paletteFor("studio", true)} />
       </Centered>
       <Centered style={{ textAlign: "center" }}>
-        <Words at={s + 4} color={INK_DARK} size={120} text="Most typing tests" />
-        <Words accent={["silent."]} accentColor={FAINT_DARK} at={s + 16} color={INK_DARK} size={120} text="are silent." />
+        <Words at={cue("silent-1")} color={INK_DARK} size={120} text="Most typing tests" />
+        <Words accent={["nothing."]} accentColor={FAINT_DARK} at={cue("silent-2")} color={INK_DARK} size={120} text="sound like nothing." />
       </Centered>
     </Scene>
   );
@@ -334,7 +335,7 @@ function Learn() {
   return (
     <Scene range={SCENES.learn}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 96 }}>
-        <Words accent={["ten", "fingers."]} accentColor={ACCENT} at={s + 2} color={INK_LIGHT} size={92} text="Learn all ten fingers." />
+        <Words accent={["ten", "fingers."]} accentColor={ACCENT} at={cue("learn")} color={INK_LIGHT} size={92} text="Learn all ten fingers." />
         <div style={{ display: "flex", gap: 16, marginTop: 36 }}>
           {LESSONS.map((l, i) => {
             const p = spring({ frame: frame - s - 14 - i * 4, fps, config: { damping: 200 } });
@@ -422,7 +423,7 @@ function Outro() {
   const [s] = SCENES.outro;
   const land = spring({ frame: frame - OUTRO_LAND + 6, fps, config: { damping: 10, mass: 0.7 } });
   const press = frame >= OUTRO_LAND && frame < OUTRO_LAND + 6 ? 3 : 0;
-  const tag = spring({ frame: frame - s - 26, fps, config: { damping: 200 } });
+  const tag = spring({ frame: frame - cue("tagline"), fps, config: { damping: 200 } });
   const urlEvents = OUTRO_EVENTS.slice(1);
   return (
     <Scene fadeOut={0} range={[s, 1081]}>
