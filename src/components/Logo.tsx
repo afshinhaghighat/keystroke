@@ -1,10 +1,10 @@
-/** Keystroke mark: a keycap mid-press, with a motion line under it. */
+/** Typecast mark: a single keycap with a "t" legend. */
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (
     <svg aria-hidden fill="none" height={size} viewBox="0 0 32 32" width={size}>
-      <rect fill="var(--accent)" height="24" rx="7" width="26" x="3" y="5" />
-      <rect fill="var(--surface)" height="16" rx="5" width="18" x="7" y="8" />
-      <path d="M12 11v10M12 16.5l5.5-5.5M14 15l4.5 6" stroke="var(--accent)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" />
+      <rect fill="var(--brand-skirt)" height="26" rx="6" width="28" x="2" y="4" />
+      <rect fill="var(--brand)" height="19" rx="4.5" width="22" x="5" y="3" />
+      <path d="M14.2 7.5v8.3c0 1.4.8 2.1 2.2 2.1h1.8M11.6 10.4h6.2" stroke="var(--brand-ink)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -13,7 +13,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
-      <span className="font-extrabold text-[21px] tracking-[-0.03em]">keystroke</span>
+      <span className="font-extrabold text-[21px] tracking-[-0.03em]">typecast</span>
     </span>
   );
 }
