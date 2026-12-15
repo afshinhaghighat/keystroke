@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Keystroke: typing test and 10-finger typing course</title>
+    <title>Typecast: typing test and 10-finger typing course</title>
     <meta name="description" content="Test your typing speed or learn to touch type with all ten fingers. Free, fast, no account needed." />
     <meta name="author" content="Afshin Haghighatnia" />
     <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content="Keystroke" />
+    <meta property="og:title" content="Typecast" />
     <meta property="og:description" content="Typing speed test and a 10-finger touch typing course." />
     <meta property="og:image" content="/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       try {
-        var s = JSON.parse(localStorage.getItem("keystroke:settings") || "{}");
+        var s = JSON.parse(localStorage.getItem("typecast:settings") || localStorage.getItem("keystroke:settings") || "{}");
         var dark = s.theme === "dark" || ((!s.theme || s.theme === "system") && matchMedia("(prefers-color-scheme: dark)").matches);
         if (dark) document.documentElement.classList.add("dark");
       } catch (e) {}

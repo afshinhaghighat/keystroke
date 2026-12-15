@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 import { SettingsMenu } from "./SettingsMenu";
 import { Switch } from "./Switch";
 
-const REPO = "https://github.com/afshinhaghighat/keystroke";
+const REPO = "https://github.com/afshinhaghighat/typecast";
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const pill =
@@ -29,7 +29,7 @@ export function Header({ settingsOpen, setSettingsOpen }: { settingsOpen: boolea
 
   return (
     <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-5">
-      <a aria-label="Keystroke home" href="/">
+      <a aria-label="Typecast home" href="/">
         <Logo />
       </a>
       <div className="flex flex-wrap items-center justify-end gap-2">
@@ -61,7 +61,7 @@ export function Header({ settingsOpen, setSettingsOpen }: { settingsOpen: boolea
           <SettingsMenu onClose={() => setSettingsOpen(false)} open={settingsOpen} />
         </div>
         <a
-          aria-label="Keystroke on GitHub"
+          aria-label="Typecast on GitHub"
           className="flex h-10 items-center gap-2 rounded-full bg-ink px-4 font-semibold text-bg text-sm transition-opacity hover:opacity-85"
           href={REPO}
           rel="noopener noreferrer"

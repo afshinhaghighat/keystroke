@@ -26,7 +26,7 @@ export default function App() {
           </a>
         </span>
         <span aria-hidden>·</span>
-        <a className="text-muted hover:text-accent" href="https://github.com/afshinhaghighat/keystroke" rel="noopener noreferrer" target="_blank">
+        <a className="text-muted hover:text-accent" href="https://github.com/afshinhaghighat/typecast" rel="noopener noreferrer" target="_blank">
           Source
         </a>
       </footer>

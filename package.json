@@ -1,5 +1,5 @@
 {
-  "name": "keystroke",
+  "name": "typecast",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -27,7 +27,7 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   },
-  "description": "Keystroke: a typing speed test with a built-in 10-finger touch typing course.",
+  "description": "Typecast: a typing speed test with a built-in 10-finger touch typing course.",
   "author": "Afshin Haghighatnia (https://afshin.dev)",
   "license": "MIT"
 }
