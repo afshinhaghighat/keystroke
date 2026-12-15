@@ -112,7 +112,16 @@ export const ROWS: KeyDef[][] = [
     k("Slash", "/", "?", "R-pinky", { label: "/" }),
     k("ShiftRight", "", "", "R-pinky", { label: "shift", width: 2.75 }),
   ],
-  [k("Space", " ", " ", "thumb", { label: "", width: 6.25 })],
+  [
+    k("Fn", "", "", "L-pinky", { label: "fn" }),
+    k("ControlLeft", "", "", "L-pinky", { label: "ctrl", width: 1.25 }),
+    k("AltLeft", "", "", "L-pinky", { label: "opt", width: 1.25 }),
+    k("MetaLeft", "", "", "thumb", { label: "cmd", width: 1.5 }),
+    k("Space", " ", " ", "thumb", { label: "", width: 6 }),
+    k("MetaRight", "", "", "thumb", { label: "cmd", width: 1.5 }),
+    k("AltRight", "", "", "R-pinky", { label: "opt", width: 1.25 }),
+    k("ControlRight", "", "", "R-pinky", { label: "ctrl", width: 1.25 }),
+  ],
 ];
 
 export const ALL_KEYS: KeyDef[] = ROWS.flat();
