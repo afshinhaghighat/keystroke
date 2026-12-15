@@ -85,7 +85,7 @@ export const THEME_EVENTS: KeyEvent[] = THEME_ORDER.map((_, i) => ({
 export const HOME_ROW = "asdf jkl;";
 export const LEARN_EVENTS = typist("asdf jkl; fjdksla;", SCENES.learn[0] + 22, 9, "thock", 0.85, "learn");
 
-export const OUTRO_URL = "github.com/afshinhaghighat/typecast";
+export const OUTRO_URL = "typecast.afshin.dev";
 export const OUTRO_LAND = SCENES.outro[0] + 8;
 export const OUTRO_EVENTS: KeyEvent[] = [
   { frame: OUTRO_LAND, up: OUTRO_LAND + 6, code: "Enter", profile: "thock", volume: 1 },
