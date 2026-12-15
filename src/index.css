@@ -31,9 +31,13 @@
   --muted: #5f6675;
   --faint: #a3a9b6;
   --line: #dbe0e8;
-  --accent: #3b3bf2;
-  --accent-ink: #ffffff;
-  --accent-soft: #e3e3fd;
+  --accent: #629200;
+  --accent-ink: #0f1405;
+  --accent-soft: #e7f5d1;
+  /* Brand mark: lime keycap on a graphite skirt (same in both themes). */
+  --brand: #9dcb52;
+  --brand-skirt: #2a2f3a;
+  --brand-ink: #11150a;
   --bad: #e5484d;
   --good: #1f9d6a;
 
@@ -54,7 +58,7 @@
   --cap-accent: var(--accent);
   --legend-alpha: #3a404c;
   --legend-mod: #ffffff;
-  --legend-accent: #ffffff;
+  --legend-accent: #0f1405;
 
   /* Mac-style slab, silver. */
   --slab-top: #e9ebee;
@@ -72,9 +76,10 @@
   --muted: #8a91a2;
   --faint: #4b5162;
   --line: #242833;
-  --accent: #8a8aff;
-  --accent-ink: #0c0e13;
-  --accent-soft: #23234a;
+  --accent: #c0f447;
+  --accent-ink: #131809;
+  --accent-soft: #27330e;
+  --brand-skirt: #3a414e;
   --bad: #ff6b6f;
   --good: #3ccf91;
 
@@ -91,10 +96,10 @@
   --plate: #0b0c10;
   --cap-alpha: #4a505d;
   --cap-mod: #2a2e36;
-  --cap-accent: #6f6fff;
+  --cap-accent: #c0f447;
   --legend-alpha: #e3e6ec;
   --legend-mod: #a2a9b6;
-  --legend-accent: #ffffff;
+  --legend-accent: #131809;
 
   /* Mac-style slab, space gray. */
   --slab-top: #45484f;
