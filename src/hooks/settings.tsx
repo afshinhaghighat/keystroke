@@ -5,6 +5,7 @@ import { usePersistent } from "./usePersistent";
 const DEFAULTS: Settings = {
   theme: "system",
   sound: "thock",
+  keyboardStyle: "mechanical",
   volume: 0.6,
   showKeyboard: true,
   fingerColors: false,

@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import type { KeyboardStyle } from "../lib/layout";
 import type { SoundProfile } from "../lib/sound";
 
 export type ThemeChoice = "system" | "light" | "dark";
@@ -6,6 +7,8 @@ export type ThemeChoice = "system" | "light" | "dark";
 export interface Settings {
   theme: ThemeChoice;
   sound: SoundProfile;
+  /** Look of the on-screen keyboard. */
+  keyboardStyle: KeyboardStyle;
   volume: number;
   showKeyboard: boolean;
   /** Color the on-screen keyboard by finger in test mode too. */
